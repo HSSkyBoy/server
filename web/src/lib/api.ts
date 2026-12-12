@@ -38,4 +38,4 @@ export const EDGE_STORE_URL =
   "https://microsoftedge.microsoft.com/addons/detail/%E5%B0%8F%E7%94%B5%E8%A7%86%E7%A9%BA%E9%99%8D%E5%8A%A9%E6%89%8B/cijfppphclkccmodoeibogbfdmheojae";
 export const FIREFOX_STORE_URL =
   "https://addons.mozilla.org/zh-TW/firefox/addon/biliflashdrop/";
-export const NKBE_URL = "https://nkbe.top";
+export const NKBE_URL = "https://www.nkbe.top";
