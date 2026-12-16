@@ -2,7 +2,6 @@ import { useMemo, useState, type KeyboardEvent } from "react";
 import {
   AlertTriangle,
   ChevronDown,
-  Clock3,
   Download,
   ExternalLink,
   Github,
@@ -18,15 +17,15 @@ import {
 const downloads = [
   {
     id: "chrome",
-    name: "ChromeExtension.crx",
+    name: "ChromeExtension.zip",
     description: "Chrome、Edge 及其他 Chromium 内核浏览器",
-    file: "ChromeExtension.crx",
+    file: "ChromeExtension.zip",
   },
   {
     id: "firefox",
-    name: "FirefoxExtension.zip",
+    name: "FirefoxExtension.xpi",
     description: "Mozilla Firefox 浏览器",
-    file: "FirefoxExtension.zip",
+    file: "FirefoxExtension.xpi",
   },
   {
     id: "safari",
@@ -66,9 +65,7 @@ export function InstallPage() {
   const recommendedId = useMemo(detectBrowser, []);
   const needsBrowserWarning = useMemo(detectBrowserRequirement, []);
   const [mode, setMode] = useState<InstallMode>(
-    recommendedId === "safari" || recommendedId === "firefox"
-      ? "release"
-      : "store",
+    recommendedId === "safari" ? "release" : "store",
   );
   const [showAll, setShowAll] = useState(false);
 
@@ -195,19 +192,11 @@ export function InstallPage() {
                   href={FIREFOX_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="store-item store-item--pending"
+                  className="store-item"
                 >
                   <span>
-                    <strong>
-                      Firefox 附加组件商店
-                      <span className="store-pending-pill">
-                        <Clock3 className="size-3" aria-hidden="true" />
-                        待审核
-                      </span>
-                    </strong>
-                    <small>
-                      审核通过前可在「发行版」获取 FirefoxExtension.zip
-                    </small>
+                    <strong>Firefox 附加组件商店</strong>
+                    <small>Mozilla Firefox 官方扩展商店（桌面端与 Android）</small>
                   </span>
                   <ExternalLink
                     className="size-4 shrink-0 text-muted-foreground"
@@ -259,7 +248,7 @@ export function InstallPage() {
               )}
 
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                Chromium 浏览器可直接加载 <code>ChromeExtension.crx</code>（需内核 102+），Firefox / Safari 请使用对应平台安装包。
+                Chromium 浏览器可解压 <code>ChromeExtension.zip</code> 后在扩展页开启开发者模式加载（需内核 102+），Firefox 可直接安装 <code>FirefoxExtension.xpi</code>，Safari 请使用 macOS 安装包。
               </p>
 
               <a

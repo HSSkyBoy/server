@@ -1083,16 +1083,6 @@ a.demo-bvid:hover {
   background: var(--brand-soft);
 }
 
-.store-item--pending {
-  opacity: 0.85;
-}
-
-.store-item--pending:hover {
-  opacity: 1;
-  border-color: var(--cyan);
-  background: var(--cyan-soft);
-}
-
 .store-item strong {
   display: flex;
   flex-wrap: wrap;
@@ -1106,18 +1096,6 @@ a.demo-bvid:hover {
   margin-top: 2px;
   font-size: 0.8rem;
   color: var(--muted-foreground);
-}
-
-.store-pending-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--cyan-soft);
-  color: var(--cyan);
-  font-size: 0.72rem;
-  font-weight: 600;
 }
 
 .download-row {
